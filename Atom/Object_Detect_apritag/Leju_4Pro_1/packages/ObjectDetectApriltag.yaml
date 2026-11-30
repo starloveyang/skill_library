@@ -1,0 +1,55 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: ObjectDetectApriltag
+  Ro_name: Leju_woosh
+  SinArm_freedom: 7
+  EEF_name: claw
+
+paramaters:
+  get_apriltag_by_id:
+    inputs:
+      tag_id:
+        type: "int"
+        description: "AprilTag ID"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认5.0"
+    outputs:
+      type: "Optional[dict]"
+      description: "匹配的AprilTag数据字典或 None"
+  get_averaged_apriltag_by_id:
+    inputs:
+      tag_id:
+        type: "int"
+        description: "AprilTag ID"
+      num_samples:
+        type: "int"
+        description: "用于计算平均值的样本数量，默认10"
+      timeout:
+        type: "float"
+        description: "单次获取数据超时时间（秒），默认5.0"
+    outputs:
+      type: "Optional[dict]"
+      description: "包含平均位置和姿态信息的字典或 None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭 ROS 连接"
+
+description:
+  "基于 AprilTag 目标检测的原子能力，提供单次 ID 检索与多次平均结果获取。"
+
+config:
+  ros_host: 192.168.1.236
+  ros_port: 9090
+  subscribe1:
+    topic: "/robot_tag_info"
+    message: "apriltag_ros/AprilTagDetectionArray"
+    callback: "_apritag_callback"

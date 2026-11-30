@@ -1,0 +1,70 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: GripperControl
+  Ro_name: Leju_woosh5
+  SinArm_freedom: 7
+  EEF_name: claw
+
+paramaters:
+  control_both_gripper:
+    inputs:
+      left_position:
+        type: "float"
+        description: "左夹爪目标位置，默认50"
+      right_position:
+        type: "float"
+        description: "右夹爪目标位置，默认50"
+      left_speed:
+        type: "float"
+        description: "左夹爪速度，默认0.5"
+      right_speed:
+        type: "float"
+        description: "右夹爪速度，默认0.5"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_period:
+        type: "float"
+        description: "检查间隔（秒），默认0.1"
+    outputs:
+      type: "bool"
+      description: "双夹爪是否同时成功到达目标位置"
+  get_left_gripper_state:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[float]"
+      description: "左夹爪当前位置或 None"
+  get_right_gripper_state:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[float]"
+      description: "右夹爪当前位置或 None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接"
+
+description:
+  "基于 LejuClawController 类定义的夹爪与灵巧手控制能力，包含夹爪发布、灵巧手控制、状态订阅等接口。"
+
+config:
+  ros_host: 192.168.1.236
+  ros_port: 9090
+  publish1:
+    topic: "/leju_claw_command"
+    message: "kuavo_msgs/lejuClawCommand"
+  subscribe1:
+    topic: "/leju_claw_state"
+    message: "kuavo_msgs/lejuClawState"
+    callback: "_leju_claw_state_callback"

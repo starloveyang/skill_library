@@ -1,0 +1,104 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: GripperControl
+  Ro_name: Galaxea_R1Pro
+  SinArm_freedom: 1
+  EEF_name: claw
+
+paramaters:
+  control_single_gripper:
+    inputs:
+      arm_side:
+        type: "str"
+        description: "夹爪侧，left 或 right"
+      position:
+        type: "float"
+        description: "目标位置"
+      speed:
+        type: "float"
+        description: "目标速度，默认0.5"
+      tol:
+        type: "float"
+        description: "位置容差，默认5"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_period:
+        type: "float"
+        description: "检查间隔（秒），默认0.1"
+    outputs:
+      type: "bool"
+      description: "单侧夹爪是否在超时前到达目标位置"
+  control_both_gripper:
+    inputs:
+      left_position:
+        type: "float"
+        description: "左夹爪目标位置，默认50"
+      right_position:
+        type: "float"
+        description: "右夹爪目标位置，默认50"
+      left_speed:
+        type: "float"
+        description: "左夹爪速度，默认0.5"
+      right_speed:
+        type: "float"
+        description: "右夹爪速度，默认0.5"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_period:
+        type: "float"
+        description: "检查间隔（秒），默认0.1"
+      tol:
+        type: "float"
+        description: "位置容差，默认5"
+    outputs:
+      type: "bool"
+      description: "双夹爪是否同时成功到达目标位置"
+  get_left_gripper_state:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[float]"
+      description: "左夹爪当前位置或 None"
+  get_right_gripper_state:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[float]"
+      description: "右夹爪当前位置或 None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接"
+
+description:
+  "基于 GripperController 类定义的夹爪控制能力，包含左右夹爪单独/双重控制、状态查询和连接关闭。"
+
+config:
+  ros_host: 192.168.1.86
+  ros_port: 9091
+  publish1:
+    topic: "/motion_target/target_position_gripper_left"
+    message: "sensor_msgs/msg/JointState"
+  publish2:
+    topic: "/motion_target/target_position_gripper_right"
+    message: "sensor_msgs/msg/JointState"
+  subscribe1:
+    topic: "/hdas/feedback_gripper_left"
+    message: "sensor_msgs/msg/JointState"
+    callback: "_left_gripper_callback"
+  subscribe2:
+    topic: "/hdas/feedback_gripper_right"
+    message: "sensor_msgs/msg/JointState"
+    callback: "_right_gripper_callback"
+  

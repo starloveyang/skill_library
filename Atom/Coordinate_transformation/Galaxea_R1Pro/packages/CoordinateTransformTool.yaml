@@ -1,0 +1,53 @@
+﻿kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: CoordinateTransform
+  Ro_name: Galaxea_R1Pro
+  SinArm_freedom: 0
+  EEF_name: none
+
+paramaters:
+  get_pose_source_from_target:
+    inputs:
+      pose:
+        type: "dict"
+        description: "点/位姿字典，必须包含 x, y, z；若包含姿态，可选 qx, qy, qz, qw 或 roll, pitch, yaw。"
+      source_frame:
+        type: "str"
+        description: "源坐标系名称"
+      target_frame:
+        type: "str"
+        description: "目标坐标系名称"
+    outputs:
+      type: "Optional[dict]"
+      description: "目标坐标系下的点/位姿，包含 x, y, z 或 x, y, z, qx, qy, qz, qw；转换失败返回 None。"
+  get_pose_robot_from_world:
+    inputs:
+      source_frame:
+        type: "str"
+        description: "机器人坐标系名称，默认 base_link"
+      target_frame:
+        type: "str"
+        description: "世界坐标系名称，默认 map"
+    outputs:
+      type: "Optional[dict]"
+      description: "机器人在世界坐标系中的位姿，包含 x, y, z, qx, qy, qz, qw；不可用时返回 None。"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭 ROS 连接"
+
+description:
+  "基于 CordinateTransformer_tf 类实现的 ROS TF 坐标系转换能力，支持任意两个坐标系之间的位置与姿态转换。"
+
+config:
+  ros_host: 192.168.1.86
+  ros_port: 9091
+  tf_topic: "/tf"
+  message_type: "tf2_msgs/TFMessage"

@@ -1,0 +1,139 @@
+kind: BehavioralAbility  # 代表当前是行为技能
+
+metadata:
+  Author: LiuXin  # 作者
+  Date: 2025.01.15  # 创建日期
+  Description: 基于模仿学习ACT的训练和测试代码
+  Models: ["ACT", "HIT"]  # 支持的模型
+
+spec:
+  version: 1.1.0
+  description:
+    用于训练模仿学习模型的主训练脚本，支持ACT和HIT两种模型架构。
+    主要功能包括：
+    1. 读取配置文件和数据路径
+    2. 加载和预处理训练数据
+    3. 构建和配置模型
+    4. 执行模型训练过程
+    5. 保存训练好的模型和配置
+    6. 记录训练过程指标
+
+  parameters:
+    command_line_args:
+      --eval:
+        type: "bool"
+        default: false
+        description: "是否进入评估模式"
+      --onscreen_render:
+        type: "bool"
+        default: false
+        description: "是否启用屏幕渲染"
+      --temporal_agg:
+        type: "bool"
+        default: false
+        description: "是否启用时间聚合"
+      --finetune:
+        type: "bool"
+        default: false
+        description: "启用微调模式"
+      --pretrain_path:
+        type: "string"
+        default: "/media/js/KINGSTON/XinLiu/First_article/2025.10.15--第一次论文重投/Exp/CKpt/sim_transfer_cube_scripted/ACTX/policy_best.ckpt"
+        description: "预训练模型路径"
+      --ckpt_path:
+        type: "string"
+        default: "/media/js/KINGSTON/XinLiu/First_article/2025.10.15--第一次论文重投/Exp/CKptx"
+        description: "检查点保存路径"
+      --base_path:
+        type: "string"
+        default: '/home/js/Users/LiuXin/Skill_Library/BehavioralAbility/VLA/ACT_simu/scripts/utils/configs/base.yaml'
+        description: "基础配置文件路径"
+      --backbone_rgb:
+        type: "string"
+        default: 'resnet18'
+        description: "RGB特征提取主干网络"
+
+  data_flow:
+    step_1: "设置随机种子和环境变量"
+    step_2: "读取基础配置文件(base.yaml)"
+    step_3: "解析配置参数，包括策略类别、训练参数、模型参数等"
+    step_4: "读取数据集配置(dataset_config.json)"
+    step_5: "构建数据加载器，包括训练和验证集"
+    step_6: "根据策略类别(ACT/HIT)构建模型配置"
+    step_7: "执行训练过程，包括模型初始化、训练循环、验证评估"
+    step_8: "保存最佳模型和训练配置"
+    step_9: "输出训练结果和统计信息"
+
+  input_output:
+    inputs:
+      - "命令行参数：模型配置、路径参数、训练选项等"
+      - "配置文件：base.yaml（基础配置）"
+      - "数据集配置：dataset_config.json（数据集详细信息）"
+      - "训练数据：实际的数据集文件"
+    outputs:
+      - "训练好的模型检查点（.ckpt文件）"
+      - "训练配置的JSON文件"
+      - "训练日志和统计信息"
+      - "最佳模型性能指标"
+      -
+  error_handling:
+    data_validation:
+      - "检查数据集配置是否存在"
+      - "验证数据维度一致性"
+      - "确认数据集路径有效性"
+    model_validation:
+      - "检查策略类别是否支持（ACT/HIT）"
+      - "验证模型参数配置"
+      - "确认预训练模型路径（如果启用微调）"
+    runtime_errors:
+      - "GPU内存不足处理"
+      - "数据集加载失败处理"
+      - "文件读写异常处理"
+
+config:
+  environment_settings:
+    cuda_device: "0"  # 使用的GPU设备
+    random_seed: 1  # 随机种子
+    logging_level: "DEBUG"  # 日志级别
+    warning_filter: "ignore"  # 警告过滤设置
+  file_paths:
+    base_config: "基础配置文件路径，包含通用训练参数"
+    dataset_config: "数据集配置文件路径，包含数据集特定信息"
+    checkpoint_dir: "检查点保存目录，格式：{ckpt_path}/{data_names[0]}/{policy_class}_{timestamp}"
+    pretrained_model: "预训练模型路径（仅当启用微调时）"
+  training_parameters:
+    num_epochs: "训练轮次数量"
+    batch_size_train: "训练批次大小"
+    learning_rate: "基础学习率"
+    backbone_learning_rate: "主干网络学习率"
+    action_chunk_size: "动作块大小（在base_config中定义）"
+    qpos_noise_std: "位置噪声标准差"
+    kl_weight: "KL散度权重（仅ACT）"
+    feature_loss_weight: "特征损失权重（仅HIT）"
+
+  dataset_configuration:
+    data_names: "数据名称列表"
+    camera_names: "相机名称和位置配置"
+    state_names: "状态名称配置"
+    action_names: "动作名称配置"
+    dataset_paths: "数据集文件路径"
+    state_dim: "状态维度"
+    action_dim: "动作维度"
+
+  model_selection:
+    supported_policies: ["ACT", "HIT"]
+
+
+  output_configuration:
+    checkpoint_format:
+      best_model: "policy_best.ckpt"
+      config_file: "{policy_class}_{data_names[0]}.json"
+    saved_content:
+      model_weights: "模型参数"
+      training_config: "训练配置"
+      dataset_info: "数据集状态信息"
+    performance_tracking:
+      validation_loss: "记录最佳验证损失"
+      training_time: "记录总训练时间"
+      epoch_progress: "记录训练轮次进度"
+

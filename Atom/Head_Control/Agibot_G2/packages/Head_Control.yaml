@@ -1,0 +1,53 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: HeadControl
+  Ro_name: Agibot_G2
+  freedom: 3
+  EEF_name: null
+
+paramaters:
+  control_head_joints:
+    inputs:
+      target_position:
+        type: "List[float]"
+        description: "3个关节目标位置列表"
+      tol:
+        type: "List[float]"
+        description: "3个关节位置容差列表，默认[0.02, 0.02, 0.02]"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认5.0"
+    outputs:
+      type: "bool"
+      description: "是否在超时前到达目标位置"
+  control_single_head_joint:
+    inputs:
+      joint_id:
+        type: "int"
+        description: "关节ID，1-3"
+      target_position:
+        type: "float"
+        description: "目标位置"
+      tol:
+        type: "float"
+        description: "目标容差，默认0.02"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认5.0"
+    outputs:
+      type: "bool"
+      description: "是否成功控制指定关节"
+  get_head_status:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[List[float]]"
+      description: "当前头部关节位置列表或None"
+
+description:
+  "基于HeadControl类定义的头部控制能力，包含头部多关节控制、单关节控制、获取头部位置信息"

@@ -1,0 +1,52 @@
+common:
+  # The number of historical images
+  img_history_size: 1
+  # The number of future actions to predict
+  action_chunk_size: 50
+  # The number of cameras to be used in the model
+  num_cameras: 1
+  # Dimension for state/action, we use the same space for both state and action
+  # This MUST be equal to configs/state_vec.py
+
+  enc_layers: 4
+  dec_layers: 7
+  nheads: 8
+
+  policy_class: "ACT"
+  data_name: ["sim_transfer_cube_scripted"]
+  qpos_noise_std: 0.00
+
+dataset:
+
+  dataset_config: "/home/js/Users/LiuXin/Skill_Library/BehavioralAbility/VLA/ACT_simu/scripts/utils/configs/dataset.json"
+
+model:
+
+  # fixed parameters
+  seed: 1000
+  kl_weight: 10
+  hidden_dim: 64
+  
+  dim_feedforward: 3200
+  lr_backbone : 0.00001
+
+  # adjustable parameters
+  num_epochs: 30000
+  lr : 0.00001
+
+  batch_size_val: 8
+
+  batch_size_train: 16
+  backbone : "resnet18"
+  depth_mask : True
+  rgb_mask: False
+
+  use_pos_embd_image : 1
+  use_pos_embd_action : 1
+  feature_loss_weight : 0.005
+  self_attention : 1
+
+  num_inference_timesteps: 20
+  ema_power: 0.9999
+
+

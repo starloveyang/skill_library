@@ -1,0 +1,87 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: TorsoControl
+  Ro_name: Galaxea_R1Pro
+  freedom: 4
+  EEF_name: null
+
+paramaters:
+  control_torso_joints:
+    inputs:
+      positions:
+        type: "List[float]"
+        description: "4个关节目标位置列表"
+      speeds:
+        type: "List[float]"
+        description: "4个关节目标速度列表，默认[1.0, 1.6, 1.4, 1.4]"
+      tolerances:
+        type: "List[float]"
+        description: "4个关节位置容差列表，默认[0.02, 0.02, 0.02, 0.02]"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_period:
+        type: "float"
+        description: "控制检查间隔（秒），默认0.1"
+    outputs:
+      type: "bool"
+      description: "是否在超时前到达目标位置"
+  control_single_torso_joint:
+    inputs:
+      joint_id:
+        type: "int"
+        description: "关节ID，1-4"
+      target_pos:
+        type: "float"
+        description: "目标位置"
+      speed:
+        type: "float"
+        description: "目标速度，默认1.5"
+      tol:
+        type: "float"
+        description: "目标容差，默认0.02"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认8.0"
+      loop_period:
+        type: "float"
+        description: "检查间隔（秒），默认0.1"
+    outputs:
+      type: "bool"
+      description: "是否成功控制指定关节"
+  get_torso_positions:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[List[float]]"
+      description: "当前躯干关节位置列表或None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接"
+
+description:
+  "基于TorsoControl类定义的躯干控制能力，包含ROS连接、位置控制、单关节控制、状态订阅与关闭接口。"
+
+config:
+  ros_host: 192.168.1.235
+  ros_port: 9091
+  publish1:
+    topic: "/motion_target/target_joint_state_torso"
+    message: "sensor_msgs/msg/JointState"
+  subscribe1:
+    topic: "/hdas/feedback_torso"
+    message: "sensor_msgs/msg/JointState"
+    callback: "_torso_joint_callback"
+  subscribe2:
+    topic: "/hdas/feedback_status_torso"
+    message: "hdas_msg/msg/FeedbackStatus"
+    callback: "_torso_status_callback"

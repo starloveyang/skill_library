@@ -1,0 +1,47 @@
+kind: Solver
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: GraspSequenceSolver
+  Ro_name: Galaxy
+  SinArm_freedom: 7
+  EEF_name: claw
+
+paramaters:
+  get_graspsequence:
+    inputs:
+      target_pose:
+        type: "List[float]"
+        description: "目标物体的三维位置 [x, y, z]，单位：米"
+      grasp_mode:
+        type: "str"
+        description: "抓取模式，支持 both、left、right"
+      box_width:
+        type: "float"
+        description: "箱体宽度（米），默认 0.600"
+        default: 0.600
+      box_depth:
+        type: "float"
+        description: "箱体深度（米），默认 0.400"
+        default: 0.400
+      box_height:
+        type: "float"
+        description: "箱体高度（米），默认 0.340"
+        default: 0.340
+      debug:
+        type: "bool"
+        description: "是否启用调试模式"
+        default: false
+    outputs:
+      type: "Optional[Any]"
+      description: "抓取序列规划结果，若抓取模式无效则返回 None"
+
+description:
+  "基于 GraspSequenceSolver 类定义的抓取序列提取能力，支持按双手 / 左手 / 右手模式返回抓取规划结果。"
+
+config:
+  default_box_width: 0.600
+  default_box_depth: 0.400
+  default_box_height: 0.340

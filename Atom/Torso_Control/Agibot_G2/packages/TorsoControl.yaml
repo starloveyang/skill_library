@@ -1,0 +1,65 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: TorsoControl
+  Ro_name: Agibot_G2
+  freedom: 3
+  EEF_name: null
+
+paramaters:
+  control_torso_joints:
+    inputs:
+      positions:
+        type: "List[float]"
+        description: "5个关节目标位置列表，默认[0.0, 0.0, 0.0, 0.0, 0.0], 单位：弧度"
+      speeds:
+        type: "List[float]"
+        description: "5个关节目标速度列表，默认[0.1, 0.1, 0.1, 0.1, 0.1]"
+      tolerances:
+        type: "List[float]"
+        description: "5个关节位置容差列表，默认[0.02, 0.02, 0.02, 0.02, 0.02]"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认5.0"
+      loop_period:
+        type: "float"
+        description: "控制检查间隔（秒），默认0.01"
+    outputs:
+      type: "bool"
+      description: "是否在超时前到达目标位置"
+  control_single_torso_joint:
+    inputs:
+      joint_id:
+        type: "int"
+        description: "关节ID，1-5"
+      target_pos:
+        type: "float"
+        description: "目标位置，单位：弧度"
+      speed:
+        type: "float"
+        description: "目标速度，默认0.1"
+      tol:
+        type: "float"
+        description: "目标容差，默认0.02"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认5.0"
+      loop_period:
+        type: "float"
+        description: "检查间隔（秒），默认0.1"
+    outputs:
+      type: "bool"
+      description: "是否成功控制指定关节"
+  get_torso_positions:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[List[float]]"
+      description: "当前躯干关节位置列表或None"
+
+description:
+  "基于TorsoControl类定义的躯干控制能力，躯干多关节控制、单关节控制、获取位置信息"

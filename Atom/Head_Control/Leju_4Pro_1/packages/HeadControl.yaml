@@ -1,0 +1,40 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: HeadControl
+  Ro_name: Leju_woosh
+  SinArm_freedom: 7
+  EEF_name: null
+
+paramaters:
+  set_head_pose:
+    inputs:
+      yaw:
+        type: "float"
+        description: "头部偏航角，范围[-30, 30]度"
+      pitch:
+        type: "float"
+        description: "头部俯仰角，范围[-25, 25]度"
+    outputs:
+      type: "None"
+      description: "无返回值，直接发布头部目标姿态"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭 ROS 连接"
+
+description:
+  "基于 HeadControl 类定义的机器人头部控制能力，包含单点姿态设置和动作序列控制。"
+
+config:
+  ros_host: 192.168.1.236
+  ros_port: 9090
+  publish1:
+    topic: "/robot_head_motion_data"
+    message: "kuavo_msgs/robotHeadMotionData"

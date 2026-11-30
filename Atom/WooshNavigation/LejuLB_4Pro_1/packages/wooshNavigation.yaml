@@ -1,0 +1,45 @@
+kind: AtomAbility  # 代表当前是原子能力
+
+metadata:
+  Ab_name: wooshNavigation  # 当前的能力名称（与类名对应）
+  Ro_name: Woosh_Robot      # 机器人型号/品牌
+  Description: Woosh机器人导航控制原子能力
+
+spec:
+  version: 1.0.0  # 当前能力的版本
+  language: python
+  entry_point: WooshNavigation  # 入口类名
+
+config:
+  robot_ip: 192.168.1.238       # 机器人IP地址
+  port: 5410                    # WebSocket端口
+  default_map: dylan            # 默认地图名称
+  debug: false                  # 调试模式开关
+  timeout: 60                   # 导航超时时间（秒）
+  tolerance: 0.1                # 到达容差（米）
+
+description: |
+  Woosh机器人导航原子能力，基于WebSocket协议实现机器人导航控制。
+  
+  该能力能够：
+  1. 连接到Woosh机器人的WebSocket接口
+  2. 加载和切换地图
+  3. 导航到指定坐标位置
+  4. 获取机器人当前位置和状态信息
+  5. 控制导航任务的启动、暂停、恢复和停止
+  6. 语音播报功能
+
+  使用示例：
+  ```python
+  from woosh_navigation import WooshNavigation
+  # 创建导航实例
+  navigator = WooshNavigation(
+      robot_ip="192.168.1.238",
+      port=5410,
+      map_name="office"
+  )
+  # 导航到目标位置
+  navigator.navigate_to(1.0, 2.0, 3.14)
+
+author: Ma Minhua
+last_updated: 2026-01-012

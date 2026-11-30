@@ -1,0 +1,41 @@
+{
+    "galaxy_grab_from_belt": {
+        "dim": {"state_dim": 16, "action_dim": 16},
+        "position_names": ["all"],
+        "claw_names": "claw",
+        "camera_names": ["camera_head_left", "camera_head_right"],
+        "camera_position": [0, 1],
+        "dataset_path": "/home/js/sda5/LiuXin/Dataset/galaxea-0825-grab_items_for_gongbohui/hdf5/Train_all"},
+
+    "sim_transfer_cube_scripted": {
+        "dim": {"state_dim": 14, "action_dim": 14},
+        "state_name": "qpos",
+        "action_name": "action",
+        "claw_position": [6, 13],
+        "camera_names": ["top", "camera_head_right"],
+        "camera_position": [0],
+        "dataset_path": "/media/js/KINGSTON/XinLiu/First_article/2025.10.15--第一次论文重投/Dataset&ckpt/Dataset/sim_transfer_cube_scripted/test"
+    },
+
+    "sim_insertion_scripted": {
+        "dim": {"state_dim": 14, "action_dim": 14},
+        "state_name": "qpos",
+        "action_name": "action",
+        "joint_position": [],
+        "claw_position": [6, 13],
+        "camera_names": ["top", "camera_head_right"],
+        "camera_position": [0],
+        "dataset_path": "/media/js/KINGSTON/XinLiu/First_article/2025.10.15--第一次论文重投/Dataset&ckpt/Dataset/sim_insertion_scripted/Train"
+    },
+
+    "pour_water": {
+        "dim": {"state_dim": 14, "action_dim": 14},
+        "state_name": "state",
+        "action_name": "action",
+        "joint_position": [],
+        "claw_position": [12, 13],
+        "camera_names": ["camera_head_left", "camera_head_right", "camera_wrist_left", "camera_wrist_right"],
+        "camera_position": [0,1,2,3],
+        "dataset_path": "/media/js/KINGSTON/XinLiu/First_article/2025.10.15--第一次论文重投/Dataset&ckpt/Dataset/pour_water/Test"
+    }
+}

@@ -1,0 +1,62 @@
+﻿kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: CordinateTransformer_martix
+  Ro_name: Leju_woosh
+  SinArm_freedom: 7
+  EEF_name: claw
+
+paramaters:
+  get_pose_camera_3D:
+    inputs:
+      u:
+        type: "float"
+        description: "像素点横坐标"
+      v:
+        type: "float"
+        description: "像素点纵坐标"
+      depth:
+        type: "float"
+        description: "深度值，必须大于0"
+    outputs:
+      type: "Optional[tuple]"
+      description: "相机坐标系下的 3D 点 (x, y, z)，若深度无效返回 None"
+  get_pose_source_from_target:
+    inputs:
+      u:
+        type: "float"
+        description: "像素点横坐标"
+      v:
+        type: "float"
+        description: "像素点纵坐标"
+      depth:
+        type: "float"
+        description: "深度值，必须大于0"
+      axis:
+        type: "str"
+        description: "转换中间坐标系，tcp 或 base"
+      target_coordinate_system:
+        type: "str"
+        description: "目标坐标系，可选 camera、base 或 world"
+    outputs:
+      type: "Optional[list]"
+      description: "目标坐标系下的点 [x, y, z]，转换失败返回 None"
+
+description:
+  "基于 CordinateTransformer_martix 类实现的相机外参坐标转换能力，支持相机像素深度到相机坐标、TCP/基坐标和世界坐标的转换。"
+
+config:
+  ros_host: 192.168.1.86
+  ros_port: 9091
+  default_camera_intrinsics:
+    fx: 320.28
+    fy: 320.82
+    cx: 320.79
+    cy: 241.47
+  default_camera_extrinsics:
+    camera_to_tcp: [0, 0, 0, -1.5708, 0, -1.5708]
+    tcp_to_base: [0, 0, 450, 0, 1.0472, 0]
+    base_to_world: [0, 0, 0, 0, 0, 0]

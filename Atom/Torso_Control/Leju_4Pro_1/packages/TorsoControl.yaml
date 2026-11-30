@@ -1,0 +1,30 @@
+kind: AtomAbility  # 代表当前是原子能力
+
+metadata:
+  Ab_name: TorsoControl  # 当前的能力名称
+  Ro_name: Leju_woosh  # 轮臂机器人型号
+  SinArm_freedom: 7  # 手臂自由度
+  EEF_name: claw  # 末端执行器名称（夹爪）
+
+spec:
+  version: 1.1.0  # 当前能力的版本
+
+config:
+  robotUri: ws://192.168.1.238:5480  # WebSocket机器人接口地址
+  defaultSpeed: 0.1  # 默认升降速度
+  defaultHeight: 0.5  # 默认目标高度
+  timeout: 3.0  # 操作超时时间（秒）
+  debug: false  # 调试模式开关
+
+description: |
+  机器人升降控制原子能力，调用机器人底层API，专门用于控制机器人的升降功能(绝对高度)。
+  
+  该能力能够：
+  1. 连接到机器人的WebSocket接口
+  2. 控制升降机构的上升和下降
+  3. 设置升降速度和目标高度
+  4. 检查机器人连接状态
+  5. 获取电池电量信息
+
+author: Ma Minhua
+last_updated: 2026-01-012

@@ -1,0 +1,33 @@
+kind: Solver
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: GraspMode
+  Description: 抓取模式分析与判断求解器
+
+paramaters:
+  Get_Grasp_Mode:
+    inputs:
+      color_path:
+        type: "Optional[str]"
+        description: "彩色图文件路径，支持 .png/.jpg 等格式，可选"
+      depth_path:
+        type: "Optional[str]"
+        description: "深度图文件路径，支持 .png(16位灰度图)等格式，可选"
+    outputs:
+      type: "Optional[Any]"
+      description: |
+        抓取模式分析结果，返回识别到的模式。
+        - 若成功分析：返回 'both'、'left' 或 'right'
+        - 若读取图像失败或分析失败：返回 None
+
+description:
+  "基于 GraspMode 类定义的抓取模式分析能力，包含彩色图与深度图读取、图像分析和抓取模式返回。"
+
+config:
+  note: "本能力通过 color_path 和 depth_path 输入进行分析，若图像读取失败则返回 None。"
+
+author: LiuXin
+last_updated: 2026-05-13

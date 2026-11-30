@@ -1,0 +1,198 @@
+#! /usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+skill_generation_tool - 基于YAML配置生成Python代码的命令行工具
+
+用法:
+    skill_generation_tool <yaml_file> -o <output_file>
+
+示例:
+    skill_generation_tool TorsoControl.yaml -o main.py
+"""
+
+import argparse
+import logging
+import sys
+import os
+import yaml
+
+# 添加当前目录到路径，以便导入code_generator
+sys.path.insert(0, os.path.dirname(__file__))
+from code_generator import CodeGenerator, UtilsGenerator
+
+
+def parse_arguments():
+    """解析命令行参数"""
+    parser = argparse.ArgumentParser(
+        description='基于YAML配置生成Python代码的工具',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog='''
+示例:
+  skill_generation_tool TorsoControl.yaml -o main.py
+  skill_generation_tool ArmControl.yaml -o arm_controller.py
+  skill_generation_tool --utils -o Utils.py --project-name "底盘控制"
+  skill_generation_tool --utils -o Utils.py --project-name "力反馈" --description "力反馈通用工具函数库"
+        '''
+    )
+    
+    parser.add_argument(
+        'yaml_file',
+        nargs='?',
+        help='输入的YAML配置文件路径（生成Utils时可选）'
+    )
+    
+    parser.add_argument(
+        '-o', '--output',
+        required=True,
+        help='输出的Python文件路径'
+    )
+    
+    parser.add_argument(
+        '-v', '--verbose',
+        action='store_true',
+        help='显示详细日志信息'
+    )
+    
+    parser.add_argument(
+        '--utils',
+        action='store_true',
+        help='生成Utils.py工具函数文件'
+    )
+    
+    parser.add_argument(
+        '--project-name',
+        type=str,
+        default=None,
+        help='项目名称（用于Utils.py生成）'
+    )
+    
+    parser.add_argument(
+        '--description',
+        type=str,
+        default=None,
+        help='项目描述（用于Utils.py生成）'
+    )
+    
+    return parser.parse_args()
+
+
+def validate_yaml_config(config: dict) -> bool:
+    """
+    验证YAML配置的有效性
+    
+    Args:
+        config: 解析后的YAML配置
+        
+    Returns:
+        bool: 配置是否有效
+    """
+    # 检查必需字段
+    if 'metadata' not in config:
+        logging.error("YAML配置缺少 'metadata' 字段")
+        return False
+    
+    if 'Ab_name' not in config.get('metadata', {}):
+        logging.error("YAML配置缺少 'metadata.Ab_name' 字段")
+        return False
+    
+    if 'config' not in config:
+        logging.error("YAML配置缺少 'config' 字段")
+        return False
+    
+    # 检查ROS配置
+    ros_config = config.get('config', {})
+    if 'ros_host' not in ros_config or 'ros_port' not in ros_config:
+        logging.warning("YAML配置缺少ROS连接配置，将使用默认值")
+    
+    return True
+
+
+def main():
+    """主函数"""
+    args = parse_arguments()
+    
+    # 配置日志
+    log_level = logging.DEBUG if args.verbose else logging.INFO
+    logging.basicConfig(
+        level=log_level,
+        format='%(asctime)s - %(levelname)s - %(message)s'
+    )
+    
+    # 检查输出目录
+    output_dir = os.path.dirname(args.output)
+    if output_dir and not os.path.exists(output_dir):
+        logging.error(f"输出目录不存在: {output_dir}")
+        sys.exit(1)
+    
+    # 判断是生成Utils还是普通代码
+    if args.utils:
+        # 生成Utils.py文件
+        try:
+            logging.info("开始生成Utils.py...")
+            generator = UtilsGenerator(
+                project_name=args.project_name,
+                description=args.description
+            )
+            generated_code = generator.generate()
+            logging.info("Utils.py代码生成完成")
+        except Exception as e:
+            logging.error(f"Utils.py代码生成失败: {e}")
+            import traceback
+            traceback.print_exc()
+            sys.exit(1)
+    else:
+        # 生成普通控制器代码
+        # 检查输入文件是否存在
+        if not args.yaml_file:
+            logging.error("未指定YAML配置文件，请使用 skill_generation_tool <yaml_file> -o <output_file>")
+            sys.exit(1)
+        
+        if not os.path.exists(args.yaml_file):
+            logging.error(f"YAML文件不存在: {args.yaml_file}")
+            sys.exit(1)
+        
+        # 读取YAML文件
+        try:
+            with open(args.yaml_file, 'r', encoding='utf-8') as f:
+                yaml_config = yaml.safe_load(f)
+            logging.info(f"成功读取YAML文件: {args.yaml_file}")
+        except yaml.YAMLError as e:
+            logging.error(f"YAML文件格式错误: {e}")
+            sys.exit(1)
+        except Exception as e:
+            logging.error(f"读取YAML文件失败: {e}")
+            sys.exit(1)
+        
+        # 验证配置
+        if not validate_yaml_config(yaml_config):
+            logging.error("YAML配置验证失败")
+            sys.exit(1)
+        
+        # 生成代码
+        try:
+            logging.info("开始生成代码...")
+            generator = CodeGenerator(yaml_config)
+            generated_code = generator.generate()
+            logging.info("代码生成完成")
+        except Exception as e:
+            logging.error(f"代码生成失败: {e}")
+            import traceback
+            traceback.print_exc()
+            sys.exit(1)
+    
+    # 写入输出文件
+    try:
+        with open(args.output, 'w', encoding='utf-8') as f:
+            f.write(generated_code)
+        logging.info(f"代码已写入: {args.output}")
+        
+    except Exception as e:
+        logging.error(f"写入输出文件失败: {e}")
+        sys.exit(1)
+    
+    logging.info("处理完成！")
+
+
+if __name__ == '__main__':
+    main()

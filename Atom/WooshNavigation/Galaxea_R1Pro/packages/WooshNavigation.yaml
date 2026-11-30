@@ -1,0 +1,87 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: WooshNavigation
+  Ro_name: Galaxea_R1Pro
+  freedom: 3
+  EEF_name: null
+
+paramaters:
+  navigate_to_map_pose:
+    inputs:
+      x:
+        type: "float"
+        description: "地图坐标X (m)"
+      y:
+        type: "float"
+        description: "地图坐标Y (m)"
+      yaw:
+        type: "Optional[float]"
+        description: "目标偏航角（角度），会转换为四元数，默认0.0 (°)"
+      z:
+        type: "Optional[float]"
+        description: "地图坐标Z，默认0.0"
+      target_point_type:
+        type: "Optional[int]"
+        description: "目标点类型，默认0"
+      frame_id:
+        type: "Optional[str]"
+        description: "坐标系，默认'map'"
+      timeout:
+        type: "Optional[float]"
+        description: "导航超时时间 (s)，默认30.0"
+      qx:
+        type: "Optional[float]"
+        description: "四元数x分量，可选，若提供则不使用yaw参数"
+      qy:
+        type: "Optional[float]"
+        description: "四元数y分量，可选，若提供则不使用yaw参数"
+      qz:
+        type: "Optional[float]"
+        description: "四元数z分量，可选，若提供则不使用yaw参数"
+      qw:
+        type: "Optional[float]"
+        description: "四元数w分量，可选，若提供则不使用yaw参数"
+    outputs:
+      type: "bool"
+      description: "导航是否成功执行完成"
+  get_current_status:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "dict"
+      description: "当前底盘完整状态字典，包含导航状态、紧急停止标志、导航反馈、导航结果和错误信息"
+  stop:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "取消当前导航任务并停止所有运动"
+  shutdown:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接并释放资源"
+
+description:
+  "基于ChassisController类定义的底盘地图导航能力，包含ROS连接、地图坐标导航（基于ROS2 Action）、状态查询、紧急停止与资源释放接口。支持在map坐标系下导航到指定位置，具备导航反馈、结果回调和超时控制机制。"
+
+config:
+  ros_host: 192.168.1.235
+  ros_port: 9091
+  publish1:
+    topic: "/motion_target/brake_mode"
+    message: "std_msgs/msg/Bool"
+  publish2:
+    topic: "/motion_target/target_speed_chassis"
+    message: "geometry_msgs/msg/TwistStamped"
+  action1:
+    name: "/system_manager/navi/action"
+    type: "system_manager_msg/action/NavigationTask"

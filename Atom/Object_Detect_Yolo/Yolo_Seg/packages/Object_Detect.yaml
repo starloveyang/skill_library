@@ -1,0 +1,209 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: Object_Detect_Yolo_Seg
+  Ro_name: Yolo_Seg
+  SinArm_freedom: 0
+  EEF_name: camera
+
+paramaters:
+  yolo_seg_with_point_cloud:
+    inputs:
+      color_img_path:
+        type: "str"
+        description: "输入彩色图像路径"
+      depth_img_path:
+        type: "Optional[str]"
+        description: "输入深度图像路径，可选"
+      conf_threshold:
+        type: "float"
+        default: 0.5
+        description: "YOLO置信度阈值，默认0.5"
+      iou_threshold:
+        type: "Optional[float]"
+        description: "YOLO IOU阈值，可选"
+      imgsz:
+        type: "Optional[tuple]"
+        description: "输入图像大小，默认(640, 640)"
+      device:
+        type: "Optional[str]"
+        description: "运行设备，默认自动选择CUDA或CPU"
+      class_names:
+        type: "Optional[List[str]]"
+        description: "YOLO类别标签列表或字典，可选"
+      pcd_downsample_scale:
+        type: "float"
+        default: 1.0
+        description: "点云下采样比例，默认1.0"
+      image_scale:
+        type: "float"
+        default: 0.765
+        description: "图像放缩比例，默认0.765，用于控制彩色/深度图对齐"
+      mode:
+        type: "str"
+        default: "seg_with_pcd"
+        description: "运行模式，支持seg或seg_with_pcd，默认seg_with_pcd"
+      target_coordinate_system:
+        type: "str"
+        default: "base"
+        description: "点云输出坐标系，支持camera/base/world，默认base"
+    outputs:
+      type: "dict"
+      description: "检测和点云结果字典"
+  yolo_detect:
+    inputs:
+      color_img_path:
+        type: "str"
+        description: "输入彩色图像路径"
+      depth_img_path:
+        type: "str"
+        description: "输入深度图像路径"
+      conf_threshold:
+        type: "float"
+        default: 0.5
+        description: "YOLO置信度阈值，默认0.5"
+      iou_threshold:
+        type: "Optional[float]"
+        description: "YOLO IOU阈值，可选"
+      imgsz:
+        type: "Optional[tuple]"
+        description: "输入图像大小，默认(640, 640)"
+      device:
+        type: "Optional[str]"
+        description: "运行设备，默认自动选择CUDA或CPU"
+      class_names:
+        type: "Optional[List[str]]"
+        description: "YOLO类别标签列表或字典，可选"
+      image_scale:
+        type: "float"
+        default: 0.765
+        description: "图像放缩比例，默认0.765"
+    outputs:
+      type: "dict"
+      description: "仅YOLO检测结果字典"
+  yolo_seg_with_match_target:
+    inputs:
+      color_img_path:
+        type: "Optional[str]"
+        description: "输入彩色图像路径，若传入infer_result则可选"
+      depth_img_path:
+        type: "Optional[str]"
+        description: "输入深度图像路径，若传入infer_result则可选"
+      conf_threshold:
+        type: "float"
+        default: 0.5
+        description: "YOLO置信度阈值，默认0.5"
+      iou_threshold:
+        type: "Optional[float]"
+        description: "YOLO IOU阈值，可选"
+      imgsz:
+        type: "Optional[tuple]"
+        description: "输入图像大小，默认(640, 640)"
+      device:
+        type: "Optional[str]"
+        description: "运行设备，默认自动选择CUDA或CPU"
+      class_names:
+        type: "Optional[List[str]]"
+        description: "YOLO类别标签列表或字典，可选"
+      image_scale:
+        type: "float"
+        default: 1.0
+        description: "图像放缩比例，默认1.0"
+      infer_result:
+        type: "Optional[dict]"
+        description: "可选的预先计算的infer_result，若提供则直接复用"
+      target_point:
+        type: "Optional[List[float]]"
+        description: "3D目标点坐标，用于匹配最近的检测目标"
+      delta_threshold_x:
+        type: "float"
+        default: 200
+        description: "X轴匹配阈值，单位与点云单位一致"
+      delta_threshold_y:
+        type: "float"
+        default: 250
+        description: "Y轴匹配阈值，单位与点云单位一致"
+      delta_threshold_z:
+        type: "float"
+        default: 200
+        description: "Z轴匹配阈值，单位与点云单位一致"
+    outputs:
+      type: "dict"
+      description: "包含原始infer_result和match_result的完整结果字典"
+  yolo_seg_with_target_rpy:
+    inputs:
+      color_img_path:
+        type: "Optional[str]"
+        description: "当前图像彩色图路径"
+      depth_img_path:
+        type: "Optional[str]"
+        description: "当前图像深度图路径"
+      conf_threshold:
+        type: "float"
+        default: 0.75
+        description: "YOLO置信度阈值，默认0.75"
+      iou_threshold:
+        type: "Optional[float]"
+        description: "YOLO IOU阈值，可选"
+      imgsz:
+        type: "Optional[tuple]"
+        description: "输入图像大小，默认(640, 640)"
+      device:
+        type: "Optional[str]"
+        description: "运行设备，默认自动选择CUDA或CPU"
+      class_names:
+        type: "Optional[List[str]]"
+        description: "YOLO类别标签列表或字典，可选"
+      image_scale:
+        type: "float"
+        default: 1.0
+        description: "图像放缩比例，默认1.0"
+      infer_result:
+        type: "Optional[dict]"
+        description: "可选的预先计算的infer_result，若提供则直接复用"
+      target_point:
+        type: "Optional[List[float]]"
+        description: "3D目标点坐标，用于当前图目标匹配"
+      sample_color_path:
+        type: "str"
+        default: "../packages/origin_oritation/zero_color_s_box.png"
+        description: "参照图彩色图路径"
+      sample_depth_path:
+        type: "str"
+        default: "../packages/origin_oritation/zero_depth_s_box.png"
+        description: "参照图深度图路径"
+      sample_target_point:
+        type: "Optional[List[float]]"
+        default: [781.25, 1.07, -296.79]
+        description: "参照图目标点坐标"
+    outputs:
+      type: "dict"
+      description: "包含旋转姿态结果的完整匹配字典"
+
+description:
+  "基于 Object_Detect 类的 Yolo_Seg 对象检测与点云生成能力，支持 RGB-D 目标检测、分割、点云生成和多坐标系输出。"
+
+config:
+  camera_intrinsics:
+    fx: 320.28
+    fy: 320.82
+    cx: 320.79
+    cy: 241.47
+  camera_extrinsics:
+    camera_to_tcp: [0, 0, 0, -1.5708, 0.0, -1.5708]
+    tcp_to_base: [0, 0, 450, 0.0, 1.0472, 0.0]
+    base_to_world: [0, 0, 0, 0, 0, 0]
+  visualize: false
+  save_point_cloud: false
+  save_path: point_cloud.npy
+  shrink_percent: 0.08
+  model_path: null
+  use_dbscan: true
+  dbscan_eps: 150.0
+  dbscan_min_points: 60
+  denoise_neighbors: 10
+  denoise_std_ratio: 5.0
+  sort_confidence: true

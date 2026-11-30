@@ -1,0 +1,60 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: TorsoControl
+  Ro_name: Leju_woosh
+  Joints_freedom: 6
+  Control_mode: position
+
+paramaters:
+  control_torso_joints:
+    inputs:
+      positions:
+        type: "List[float]"
+        description: "6个关节目标位置列表"
+      speeds:
+        type: "List[float]"
+        description: "6个关节目标速度列表，默认[1.0, 1.6, 1.4, 1.4, 1.0, 1.0]"
+      tolerances:
+        type: "List[float]"
+        description: "6个关节位置容差列表，默认[0.02, 0.02, 0.02, 0.02, 0.02, 0.02]"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_period:
+        type: "float"
+        description: "控制检查间隔（秒），默认0.1"
+    outputs:
+      type: "bool"
+      description: "是否在超时前到达目标位置"
+  get_torso_positions:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[List[float]]"
+      description: "当前躯干关节位置列表或None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接"
+
+description:
+  "基于Leju 5代躯干控制类定义的能力，包含ROS连接、躯干位置控制、状态反馈订阅和连接关闭接口。"
+
+config:
+  ros_host: 192.168.1.235
+  ros_port: 9091
+  publish1:
+    topic: "/cmd_lb_torso_pose"
+    message: "geometry_msgs/Twist"
+  subscribe1:
+    topic: "/mobile_manipulator/torso_target_6D"
+    message: "std_msgs/Float64MultiArray"
+    callback: "_torso_joint_callback"

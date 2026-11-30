@@ -1,0 +1,53 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: NavSolver
+  Ro_name: leju
+  SinArm_freedom: 0
+  EEF_name: none
+
+paramaters:
+  set_shelf_offset:
+    inputs:
+      x:
+        type: "float"
+        description: "货架 X 方向偏移量，单位米"
+      y:
+        type: "float"
+        description: "货架 Y 方向偏移量，单位米"
+      z:
+        type: "float"
+        description: "货架 Z 方向偏移量，单位米"
+    outputs:
+      type: "None"
+      description: "无需返回值"
+  set_config:
+    inputs:
+      config_overrides:
+        type: "dict"
+        description: "配置覆盖项，可按键值对传入，例如 hand_length=0.18、optimal_reach_ratio=0.70。"
+    outputs:
+      type: "None"
+      description: "无需返回值"
+  get_grasp_position:
+    inputs:
+      ObjP_list:
+        type: "List[Dict[str, Any]]"
+        description: "物体列表，每个物体包含 id 和 position，position 为 [x, y, z] 或带姿态的 [x, y, z, roll, pitch, yaw]。"
+      split:
+        type: "int"
+        description: "物体分组窗口大小，默认 5。"
+        default: 5
+    outputs:
+      type: "List[Dict[str, Any]]"
+      description: "抓取规划结果列表，包含 dual、single、unreachable 三种类型。"
+
+description:
+  "基于 NavSolver 类实现的双臂抓取站位规划能力，支持根据物体位置自动规划机器人底盘位置和手臂抓取方案。"
+
+config:
+  default_urdf_path: "leju_4pro.urdf"
+  default_split: 5

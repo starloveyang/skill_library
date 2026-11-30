@@ -1,0 +1,233 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: R1ProEEFController
+  Ro_name: Galaxea_R1Pro
+  SinArm_freedom: 1
+  EEF_name: claw
+
+paramaters:
+  control_single_arm:
+    inputs:
+      x:
+        type: "float"
+        description: "目标笛卡尔位置 X"
+      y:
+        type: "float"
+        description: "目标笛卡尔位置 Y"
+      z:
+        type: "float"
+        description: "目标笛卡尔位置 Z"
+      roll:
+        type: "float"
+        description: "目标姿态 roll，单位度"
+      pitch:
+        type: "float"
+        description: "目标姿态 pitch，单位度"
+      yaw:
+        type: "float"
+        description: "目标姿态 yaw，单位度"
+      frame_id:
+        type: "str"
+        description: "坐标系 frame_id，默认 '1'"
+      pos_tol:
+        type: "float"
+        description: "位置容差，默认0.005米"
+      orient_tol:
+        type: "float"
+        description: "姿态容差，默认0.01弧度"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_freq:
+        type: "float"
+        description: "发布频率（Hz），默认1.0"
+      axis:
+        type: "str"
+        description: "控制臂轴，left 或 right"
+    outputs:
+      type: "bool"
+      description: "是否成功到达目标位姿"
+  control_both_arm:
+    inputs:
+      left_x:
+        type: "float"
+        description: "左臂目标位置 X"
+      left_y:
+        type: "float"
+        description: "左臂目标位置 Y"
+      left_z:
+        type: "float"
+        description: "左臂目标位置 Z"
+      left_roll:
+        type: "float"
+        description: "左臂目标姿态 roll，单位度"
+      left_pitch:
+        type: "float"
+        description: "左臂目标姿态 pitch，单位度"
+      left_yaw:
+        type: "float"
+        description: "左臂目标姿态 yaw，单位度"
+      right_x:
+        type: "float"
+        description: "右臂目标位置 X"
+      right_y:
+        type: "float"
+        description: "右臂目标位置 Y"
+      right_z:
+        type: "float"
+        description: "右臂目标位置 Z"
+      right_roll:
+        type: "float"
+        description: "右臂目标姿态 roll，单位度"
+      right_pitch:
+        type: "float"
+        description: "右臂目标姿态 pitch，单位度"
+      right_yaw:
+        type: "float"
+        description: "右臂目标姿态 yaw，单位度"
+      left_frame_id:
+        type: "str"
+        description: "左臂坐标系 frame_id，默认 '1'"
+      right_frame_id:
+        type: "str"
+        description: "右臂坐标系 frame_id，默认 '1'"
+      left_pos_tol:
+        type: "float"
+        description: "左臂位置容差，默认0.005米"
+      left_orient_tol:
+        type: "float"
+        description: "左臂姿态容差，默认0.01弧度"
+      right_pos_tol:
+        type: "float"
+        description: "右臂位置容差，默认0.005米"
+      right_orient_tol:
+        type: "float"
+        description: "右臂姿态容差，默认0.01弧度"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      loop_freq:
+        type: "float"
+        description: "发布频率（Hz），默认1.0"
+    outputs:
+      type: "bool"
+      description: "左右臂是否同时成功到达目标"
+  control_single_arm_trajectory:
+    inputs:
+      start_pose:
+        type: "Pose"
+        description: "起始位姿实例"
+      target_pose:
+        type: "Pose"
+        description: "目标位姿实例"
+      num_points:
+        type: "Optional[int]"
+        description: "轨迹点数，默认由生成器计算"
+      speed:
+        type: "float"
+        description: "轨迹执行速度，默认0.05"
+      axis_order:
+        type: "str"
+        description: "轨迹执行顺序，比如 xyz 或 zyx"
+      sequential:
+        type: "bool"
+        description: "是否顺序执行轨迹点"
+      step_distance:
+        type: "float"
+        description: "轨迹步进距离，默认0.01"
+      max_num_points:
+        type: "int"
+        description: "最大轨迹点数，默认200"
+      axis:
+        type: "str"
+        description: "控制臂轴，left 或 right"
+    outputs:
+      type: "bool"
+      description: "单臂轨迹执行是否成功"
+  control_both_arms_trajectory:
+    inputs:
+      left_start_pose:
+        type: "Pose"
+        description: "左臂起始位姿实例"
+      left_target_pose:
+        type: "Pose"
+        description: "左臂目标位姿实例"
+      right_start_pose:
+        type: "Pose"
+        description: "右臂起始位姿实例"
+      right_target_pose:
+        type: "Pose"
+        description: "右臂目标位姿实例"
+      left_axis_order:
+        type: "str"
+        description: "左臂轨迹顺序，默认 zyx"
+      left_sequential:
+        type: "bool"
+        description: "左臂是否顺序执行轨迹"
+      right_axis_order:
+        type: "str"
+        description: "右臂轨迹顺序，默认 zyx"
+      right_sequential:
+        type: "bool"
+        description: "右臂是否顺序执行轨迹"
+      num_points:
+        type: "Optional[int]"
+        description: "轨迹点数，默认由生成器计算"
+      speed:
+        type: "float"
+        description: "轨迹执行速度，默认0.05"
+      step_distance:
+        type: "float"
+        description: "轨迹步进距离，默认0.01"
+      max_num_points:
+        type: "int"
+        description: "最大轨迹点数，默认100"
+    outputs:
+      type: "bool"
+      description: "双臂轨迹执行是否成功"
+  get_left_ee_pose:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[dict]"
+      description: "左臂当前位置位姿或 None"
+  get_right_ee_pose:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[dict]"
+      description: "右臂当前位置位姿或 None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭订阅并终止 ROS 连接"
+
+description:
+  "基于 R1ProEEFController 类的 Galaxea_R1Pro 末端执行器姿态与轨迹控制原子能力，包含单臂与双臂闭环控制、轨迹执行和资源释放。"
+
+config:
+  ros_host: 192.168.1.86
+  ros_port: 9091
+  publish1:
+    topic: "/motion_target/target_pose_arm_left"
+    message: "geometry_msgs/msg/PoseStamped"
+  publish2:
+    topic: "/motion_target/target_pose_arm_right"
+    message: "geometry_msgs/msg/PoseStamped"
+  subscribe1:
+    topic: "/motion_control/pose_ee_arm_left"
+    message: "geometry_msgs/msg/PoseStamped"
+    callback: "_left_ee_callback"
+  subscribe2:
+    topic: "/motion_control/pose_ee_arm_right"
+    message: "geometry_msgs/msg/PoseStamped"
+    callback: "_right_ee_callback"

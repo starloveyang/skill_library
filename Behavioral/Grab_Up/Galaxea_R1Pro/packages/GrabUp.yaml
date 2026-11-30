@@ -1,0 +1,146 @@
+kind: Behavioral
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: GrabUp
+  Ro_name: Galaxea_R1Pro
+  SinArm_freedom: 7
+  EEF_name: claw
+
+paramaters:
+  grab_up:
+    inputs:
+      box_middle_point:
+        type: "Dict[str, float]"
+        description: "箱子中心点坐标，包含 x、y、z 三个键，单位米"
+      grasp_mode:
+        type: "str"
+        description: "抓取模式，可选 'left'（左臂）、'right'（右臂）或 'both'（双臂），默认 'left'"
+    outputs:
+      type: "bool"
+      description: "抓取并抬起是否成功"
+
+  pose_init:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "将双臂移动到初始化位置"
+
+  both_arms_grab:
+    inputs:
+      box_middle_point:
+        type: "Dict[str, float]"
+        description: "箱子中心点坐标，包含 x、y、z 三个键，单位米"
+    outputs:
+      type: "None"
+      description: "执行双臂抓取流程，无返回值"
+
+  signle_arm_grab:
+    inputs:
+      box_middle_point:
+        type: "Dict[str, float]"
+        description: "箱子中心点坐标，包含 x、y、z 三个键，单位米"
+      grasp_mode:
+        type: "str"
+        description: "抓取手臂，可选 'left' 或 'right'，默认 'left'"
+    outputs:
+      type: "bool"
+      description: "单臂抓取是否成功"
+
+  get_capture_point:
+    inputs:
+      box_middle_point:
+        type: "Dict[str, float]"
+        description: "箱子中心点坐标，包含 x、y、z 三个键，单位米"
+      axis:
+        type: "str"
+        description: "获取哪只手臂的抓取点，可选 'left' 或 'right'，默认 'left'"
+    outputs:
+      type: "Optional[Dict[str, float]]"
+      description: "返回抓取点坐标字典，包含 x、y、z，失败返回 None"
+
+  arm_y_accurate:
+    inputs:
+      x:
+        type: "float"
+        description: "目标 X 坐标"
+      y:
+        type: "float"
+        description: "目标 Y 坐标"
+      z:
+        type: "float"
+        description: "目标 Z 坐标"
+      roll:
+        type: "float"
+        description: "目标 roll 角度"
+      pitch:
+        type: "float"
+        description: "目标 pitch 角度"
+      yaw:
+        type: "float"
+        description: "目标 yaw 角度"
+      axis:
+        type: "str"
+        description: "控制的手臂，可选 'left'、'right' 或 'both'，默认 'left'"
+    outputs:
+      type: "Union[float, Tuple[float, float], None]"
+      description: "返回精确调整后的 Y 坐标值，双臂时返回 (left_y, right_y)"
+
+  move_arm_with_force_feedback:
+    inputs:
+      x:
+        type: "float"
+        description: "目标 X 坐标"
+      y:
+        type: "float"
+        description: "目标 Y 坐标"
+      z:
+        type: "float"
+        description: "目标 Z 坐标"
+      roll:
+        type: "float"
+        description: "目标 roll 角度"
+      pitch:
+        type: "float"
+        description: "目标 pitch 角度"
+      yaw:
+        type: "float"
+        description: "目标 yaw 角度"
+      force_threshold:
+        type: "float"
+        description: "力反馈变化阈值，默认 1.0"
+      step_size:
+        type: "float"
+        description: "每次移动步长（米），默认 0.01"
+      loop_freq:
+        type: "float"
+        description: "循环间隔时间（秒），默认 0.1"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认 30.0"
+      axis:
+        type: "str"
+        description: "移动的手臂，可选 'left' 或 'right'，默认 'left'"
+      move_coordinate:
+        type: "str"
+        description: "移动的坐标轴，可选 'x'、'y' 或 'z'，默认 'y'"
+      force_coordinate:
+        type: "set"
+        description: "力反馈监测的坐标轴集合，可包含 'x'、'y'、'z'，默认 {'x', 'y', 'z'}"
+      direction:
+        type: "str"
+        description: "移动方向，可选 'negative'（负方向）或 'positive'（正方向），默认 'negative'"
+    outputs:
+      type: "Optional[float]"
+      description: "返回移动完成后的坐标值，超时返回 None"
+
+description:
+  "基于 GrabUp 类实现的箱子抓取与抬起行为能力，封装力反馈精调、单臂拖拉拽、双臂协同抓取、Z轴抬升等完整流程。支持左臂、右臂、双臂三种抓取模式，结合力反馈实现精确到位判断，自动计算安全抓取点并执行抬升动作。"
+
+config:
+  ros_host: 192.168.1.233
+  ros_port: 9091

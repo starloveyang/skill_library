@@ -1,0 +1,107 @@
+kind: Atom
+
+metadata:
+  Ab_name: SemanNav
+  Ro_name: Galaxea_R1Pro
+  SinArm_freedom: 7
+  EEF_name: claw
+
+spec:
+  version: 2.0.0
+
+parameters:
+  control_sem_nav:
+    description: "语义导航，通过相对移动和yolo识别移动到抓取位置"
+    inputs:
+      color_img_path:
+        type: "str"
+        description: "当前彩色图像路径"
+      depth_img_path:
+        type: "str"
+        description: "当前深度图像路径"
+      reference_image_path:
+        type: "str"
+        default: null
+        description: "参考彩色图像路径"
+      reference_depth_path:
+        type: "str"
+        default: null
+        description: "参考深度图像路径"
+      class_names:
+        type: "Optional[List[str]]"
+        default: null
+        description: "目标类别名称列表"
+      conf_threshold:
+        type: "float"
+        default: 0.5
+        description: "YOLO置信度阈值"
+      tol_x:
+        type: "float"
+        default: 0.65
+        description: "x轴位置容差（米）"
+      tol_y:
+        type: "float"
+        default: 0.05
+        description: "y轴位置容差（米）"
+      tol_yaw:
+        type: "float"
+        default: 2
+        description: "yaw角度容差（度）"
+      iteration:
+        type: "int"
+        default: 20
+        description: "最大迭代次数"
+      speed:
+        type: "float"
+        default: 0.1
+        description: "底盘移动速度（m/s），z轴方向固定为10"
+    outputs:
+      type: "bool"
+      description: "语义导航是否成功"
+
+  get_object_status:
+    description: "查询当前位置是否有指定物体存在"
+    inputs:
+      color_img_path:
+        type: "str"
+        description: "当前彩色图像路径"
+      depth_img_path:
+        type: "str"
+        description: "当前深度图像路径"
+      class_names:
+        type: "Optional[List[str]]"
+        default: null
+        description: "目标类别名称列表"
+      conf_threshold:
+        type: "float"
+        default: 0.5
+        description: "YOLO置信度阈值"
+      target_dict:
+        type: "dict"
+        description: "目标物体位置字典，包含x、y、z坐标"
+    outputs:
+      type: "bool"
+      description: "当前位置是否有指定物体"
+
+  close:
+    description: "关闭语义导航控制器和ROS连接"
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "无"
+
+description: "基于SemanNav类实现的语义导航能力，集成YOLO目标检测、底盘相对移动、点云匹配和状态管理功能"
+
+config:
+  ros_host: "192.168.1.86"
+  ros_port: 9091
+  default_camera_intrinsics:
+    fx: 320.28
+    fy: 320.82
+    cx: 320.79
+    cy: 241.47
+  action_delays:
+    yolo_detect: 1.0
+    chassis_move: 1.0

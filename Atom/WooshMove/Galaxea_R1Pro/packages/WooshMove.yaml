@@ -1,0 +1,74 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: WooshMove
+  Ro_name: Galaxea_R1Pro
+  freedom: 3
+  EEF_name: null
+
+paramaters:
+  move_robot:
+    inputs:
+      axis:
+        type: "str"
+        description: "运动轴，支持 'x'（前后）、'y'（左右）、'z'（旋转）"
+      target_value:
+        type: "float"
+        description: "目标值，x/y 为位移（米），z 为角度（度）"
+      speed:
+        type: "Optional[float]"
+        description: "运动速度，x/y 为线速度（m/s），z 为角速度（度/s），默认自动设置"
+      tolerance:
+        type: "Optional[float]"
+        description: "误差阈值，x/y 为米（默认0.02），z 为度（默认0.5）"
+      timeout:
+        type: "Optional[float]"
+        description: "超时时间（秒），默认10.0"
+    outputs:
+      type: "None"
+      description: "无返回值，通过日志输出运动状态"
+  get_current_status:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "dict"
+      description: "当前底盘完整状态字典，包含运动状态、轮速、轮角、实时速度、定位信息等"
+  stop:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "紧急停止所有运动"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接"
+
+description:
+  "基于wooshMove类定义的底盘运动控制能力，包含ROS连接、统一运动控制（x/y/z轴）、定位辅助、状态查询、紧急停止与资源释放接口。支持定位优先+积分兜底的到位判断机制，Z轴旋转具备减速优化避免过冲。"
+
+config:
+  ros_host: 192.168.1.100
+  ros_port: 9091
+  publish1:
+    topic: "/motion_target/target_speed_chassis"
+    message: "geometry_msgs/msg/TwistStamped"
+  publish2:
+    topic: "/motion_target/brake_mode"
+    message: "std_msgs/msg/Bool"
+  subscribe1:
+    topic: "/hdas/feedback_chassis"
+    message: "sensor_msgs/msg/JointState"
+    callback: "_feedback_callback"
+  subscribe2:
+    topic: "/localization/localization_results"
+    message: "localization_msg/msg/LocLocalization"
+    callback: "_localization_callback"

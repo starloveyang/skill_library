@@ -1,0 +1,50 @@
+kind: Atom
+
+spec:
+  version: 2.0.0
+
+metadata:
+  Ab_name: ForceFeedback
+  Ro_name: Galaxea_R1Pro
+  freedom: 3
+  EEF_name: null
+
+paramaters:
+  get_current_status:
+    inputs:
+      timeout:
+        type: "Optional[float]"
+        description: "等待力反馈数据的超时时间（秒），默认30"
+    outputs:
+      type: "dict"
+      description: "包含左右臂原始力反馈数据的字典，键为left_arm和right_arm"
+  get_force_data:
+    inputs:
+      timeout:
+        type: "Optional[float]"
+        description: "等待力反馈数据的超时时间（秒），默认30"
+    outputs:
+      type: "dict"
+      description: "处理后的力反馈数据，包含左右臂的force_x/y/z和torque_x/y/z六个分量"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接并释放资源"
+
+description:
+  "基于ConnectRos类定义的力反馈数据采集能力，订阅左右臂力/力矩传感器数据（geometry_msgs/WrenchStamped），提供原始状态查询和结构化数据提取接口。支持超时等待机制，可获取双臂六维力反馈（Fx/Fy/Fz/Tx/Ty/Tz）。"
+
+config:
+  ros_host: 192.168.1.239
+  ros_port: 9091
+  subscribe1:
+    topic: "/hdas/feedback_left_arm_wrench"
+    message: "geometry_msgs/msg/WrenchStamped"
+    callback: "_left_arm_callback"
+  subscribe2:
+    topic: "/hdas/feedback_right_arm_wrench"
+    message: "geometry_msgs/msg/WrenchStamped"
+    callback: "_right_arm_callback"

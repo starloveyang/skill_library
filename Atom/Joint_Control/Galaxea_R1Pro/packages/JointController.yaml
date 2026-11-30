@@ -1,0 +1,204 @@
+kind: Atom
+
+metadata:
+  Ab_name: JointController
+  Ro_name: Galaxea_R1Pro
+  SinArm_freedom: 7
+  EEF_name: claw
+
+spec:
+  version: 2.0.0
+
+paramaters:
+  control_single_arm_joint:
+    inputs:
+      arm_side:
+        type: "str"
+        description: "手臂侧，left 或 right"
+      positions:
+        type: "List[float]"
+        description: "目标关节位置列表"
+      joint_names:
+        type: "List[str]"
+        description: "目标关节名称列表"
+      velocities:
+        type: "Optional[List[float]]"
+        description: "关节速度列表，可选"
+      effort:
+        type: "Optional[List[float]]"
+        description: "关节努力值列表，可选"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      tol:
+        type: "float"
+        description: "关节位置容差，默认0.01"
+      loop_freq:
+        type: "float"
+        description: "循环频率（Hz），默认5.0"
+    outputs:
+      type: "bool"
+      description: "单臂关节控制是否成功"
+  control_both_arms_joint:
+    inputs:
+      left_positions:
+        type: "List[float]"
+        description: "左臂目标关节位置列表"
+      right_positions:
+        type: "List[float]"
+        description: "右臂目标关节位置列表"
+      left_joint_names:
+        type: "List[str]"
+        description: "左臂目标关节名称列表"
+      right_joint_names:
+        type: "List[str]"
+        description: "右臂目标关节名称列表"
+      left_velocities:
+        type: "Optional[List[float]]"
+        description: "左臂关节速度列表，可选"
+      right_velocities:
+        type: "Optional[List[float]]"
+        description: "右臂关节速度列表，可选"
+      left_effort:
+        type: "Optional[List[float]]"
+        description: "左臂关节努力值列表，可选"
+      right_effort:
+        type: "Optional[List[float]]"
+        description: "右臂关节努力值列表，可选"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      tol:
+        type: "float"
+        description: "关节位置容差，默认0.01"
+      loop_freq:
+        type: "float"
+        description: "循环频率（Hz），默认5.0"
+    outputs:
+      type: "bool"
+      description: "双臂关节控制是否同时成功"
+  control_single_arm_joint_trajectory:
+    inputs:
+      arm_side:
+        type: "str"
+        description: "手臂侧，left 或 right"
+      joint_names:
+        type: "List[str]"
+        description: "关节名称列表"
+      start_positions:
+        type: "List[float]"
+        description: "起始关节位置列表"
+      target_positions:
+        type: "List[float]"
+        description: "目标关节位置列表"
+      num_points:
+        type: "Optional[int]"
+        description: "轨迹点数，默认10"
+      velocities:
+        type: "Optional[List[float]]"
+        description: "关节速度列表，可选"
+      effort:
+        type: "Optional[List[float]]"
+        description: "关节努力值列表，可选"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      tol:
+        type: "float"
+        description: "关节位置容差，默认0.01"
+      loop_freq:
+        type: "float"
+        description: "循环频率（Hz），默认5.0"
+    outputs:
+      type: "bool"
+      description: "单臂关节轨迹执行是否成功"
+  control_both_arms_joint_trajectory:
+    inputs:
+      left_joint_names:
+        type: "List[str]"
+        description: "左臂关节名称列表"
+      right_joint_names:
+        type: "List[str]"
+        description: "右臂关节名称列表"
+      left_start_positions:
+        type: "List[float]"
+        description: "左臂起始关节位置列表"
+      left_target_positions:
+        type: "List[float]"
+        description: "左臂目标关节位置列表"
+      right_start_positions:
+        type: "List[float]"
+        description: "右臂起始关节位置列表"
+      right_target_positions:
+        type: "List[float]"
+        description: "右臂目标关节位置列表"
+      num_points:
+        type: "Optional[int]"
+        description: "轨迹点数，默认10"
+      left_velocities:
+        type: "Optional[List[float]]"
+        description: "左臂关节速度列表，可选"
+      right_velocities:
+        type: "Optional[List[float]]"
+        description: "右臂关节速度列表，可选"
+      left_effort:
+        type: "Optional[List[float]]"
+        description: "左臂关节努力值列表，可选"
+      right_effort:
+        type: "Optional[List[float]]"
+        description: "右臂关节努力值列表，可选"
+      timeout:
+        type: "float"
+        description: "超时时间（秒），默认10.0"
+      tol:
+        type: "float"
+        description: "关节位置容差，默认0.01"
+      loop_freq:
+        type: "float"
+        description: "循环频率（Hz），默认5.0"
+    outputs:
+      type: "bool"
+      description: "双臂关节轨迹执行是否成功"
+  get_left_joint_state:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[list]"
+      description: "左臂当前关节位置列表或 None"
+  get_right_joint_state:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "Optional[list]"
+      description: "右臂当前关节位置列表或 None"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭ROS连接"
+
+description:
+  "基于 JointController 类的 Galaxea_R1Pro 关节控制原子能力，包含单臂与双臂关节闭环控制、关节轨迹执行、状态获取和资源释放。"
+
+config:
+  ros_host: 192.168.1.86
+  ros_port: 9091
+  publish1:
+    topic: "/motion_target/target_joint_state_arm_left"
+    message: "sensor_msgs/msg/JointState"
+  publish2:
+    topic: "/motion_target/target_joint_state_arm_right"
+    message: "sensor_msgs/msg/JointState"
+  subscribe1:
+    topic: "/hdas/feedback_arm_left"
+    message: "sensor_msgs/msg/JointState"
+    callback: "_left_joint_callback"
+  subscribe2:
+    topic: "/hdas/feedback_arm_right"
+    message: "sensor_msgs/msg/JointState"
+    callback: "_right_joint_callback"
+

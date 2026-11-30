@@ -1,0 +1,58 @@
+kind: Atom
+
+metadata:
+  Ab_name: FK_IK
+  Ro_name: Leju_woosh
+  SinArm_freedom: 7
+  EEF_name: claw
+
+spec:
+  version: 2.0.0
+
+paramaters:
+  get_FK_state:
+    inputs:
+      joints_rad:
+        type: "List[float]"
+        description: "关节角度列表，单位弧度，顺序为左右臂各7个"
+    outputs:
+      type: "Optional[dict]"
+      description: "FK 结果，包含左右臂末端位姿"
+  get_IK_state:
+    inputs:
+      left_pose:
+        type: "dict"
+        description: "左臂末端位姿，包含 pos 和 quat"
+      right_pose:
+        type: "dict"
+        description: "右臂末端位姿，包含 pos 和 quat"
+    outputs:
+      type: "Optional[list]"
+      description: "IK 结果，返回关节角度列表（角度制）"
+  close:
+    inputs:
+      type: "None"
+      description: "无"
+    outputs:
+      type: "None"
+      description: "关闭 ROS 连接"
+
+description: |
+  基于 IK 类的正/逆运动学原子能力，支持 14 关节正向运动学和双臂逆向运动学。
+  ```
+  该能力能够：
+  1. 正向运动学：根据关节角度计算末端执行器位姿
+  2. 逆向运动学：根据末端执行器位姿计算关节角度
+  3. 支持左右双臂同时计算
+
+config:
+  ros_host: 192.168.1.86
+  ros_port: 9091
+  service1:
+    name: "/ik/fk_srv"
+    type: "motion_capture_ik/fkSrv"
+    description: "正向运动学服务"
+  service2:
+    name: "/ik/two_arm_hand_pose_cmd_srv"
+    type: "motion_capture_ik/twoArmHandPoseCmdSrv"
+    description: "逆向运动学服务"
